@@ -30,6 +30,15 @@ describe('run', () => {
     expect(setFailedSpy).toBeCalledWith('Your branch name is not allowed.')
   })
 
+  it('should use the default message when getInput returns an empty string', () => {
+    run(
+      new PullRequest({ head: 'new_feature', createdAt }),
+      new Config({ allowed, errorMessage: '' })
+    )
+
+    expect(setFailedSpy).toBeCalledWith(defaultConfig.errorMessage)
+  })
+
   it('should fail with a custom message if branch name is not allowed', () => {
     const errorMessage = 'This is a custom error message.'
 

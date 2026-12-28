@@ -15,7 +15,7 @@ class Config {
     startAfter?: Date
   }) {
     this.#allowed = allowed
-    this.#errorMessage = errorMessage ?? defaultConfig.errorMessage
+    this.#errorMessage = errorMessage || defaultConfig.errorMessage
     this.#startAfter = startAfter ?? defaultConfig.startAfter
   }
 
